@@ -1,0 +1,6 @@
+indicator,dataset_id,geo,unit,period,value,source_id,is_proxy
+public_charging_points,eafo_de_public_cp_fixture,DE,count,2020,40000,SRC-001,True
+public_charging_points,eafo_de_public_cp_fixture,DE,count,2021,52000,SRC-001,True
+public_charging_points,eafo_de_public_cp_fixture,DE,count,2022,76000,SRC-001,True
+public_charging_points,eafo_de_public_cp_fixture,DE,count,2023,105000,SRC-001,True
+public_charging_points,eafo_de_public_cp_fixture,DE,count,2024,145000,SRC-001,True
