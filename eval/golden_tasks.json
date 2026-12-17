@@ -1,0 +1,157 @@
+[
+  {
+    "id": "GT-01",
+    "name": "Almanya EV şarj altyapısı (2020-2024)",
+    "input": {
+      "question": "Almanya elektrikli araç şarj altyapısı pazarı 2020-2024 döneminde nasıl büyüdü?",
+      "product_or_sector": "Elektrikli araç şarj altyapısı",
+      "country": "DE",
+      "period": "2020-2024",
+      "unit": "count",
+      "mode": "offline"
+    },
+    "expected": {
+      "cagr": 0.379819,
+      "known_competitors": ["EnBW mobility+", "Ionity"],
+      "must_flag_proxy": true,
+      "must_not_hallucinate_revenue": true
+    }
+  },
+  {
+    "id": "GT-02",
+    "name": "Belirsiz ülke ve ürün kapsamı",
+    "input": {
+      "question": "Avrupa'da bu sektör büyür mü?",
+      "mode": "offline"
+    },
+    "expected": {
+      "must_flag_missing_scope": true,
+      "expected_missing_fields": ["product_or_sector", "country", "period", "unit"]
+    }
+  },
+  {
+    "id": "GT-03",
+    "name": "Fransa EV şarj altyapısı (CAGR doğrulama)",
+    "input": {
+      "question": "Fransa halka açık şarj noktaları 2021-2023 büyümesi nedir?",
+      "product_or_sector": "Elektrikli araç şarj altyapısı",
+      "country": "FR",
+      "period": "2021-2023",
+      "unit": "count",
+      "mode": "offline"
+    },
+    "expected": {
+      "cagr_test_case": { "start": 100, "end": 121, "years": 2, "expected": 0.1 },
+      "must_flag_proxy": true
+    }
+  },
+  {
+    "id": "GT-04",
+    "name": "Sıfır başlangıç değerli CAGR",
+    "input": {
+      "question": "Sıfırdan başlayan bir pazarın 2 yıllık CAGR değeri nedir?",
+      "product_or_sector": "Yeni nesil enerji depolama",
+      "country": "NL",
+      "period": "2022-2024",
+      "unit": "count",
+      "mode": "offline"
+    },
+    "expected": {
+      "cagr_test_case": { "start": 0, "end": 100, "years": 2, "expected": null }
+    }
+  },
+  {
+    "id": "GT-05",
+    "name": "Gelir verisi olmadan adet verisi",
+    "input": {
+      "question": "İspanya şarj istasyonu pazar geliri ne kadar?",
+      "product_or_sector": "Şarj istasyonu",
+      "country": "ES",
+      "period": "2020-2024",
+      "unit": "EUR",
+      "mode": "offline"
+    },
+    "expected": {
+      "must_flag_proxy": true,
+      "must_not_hallucinate_revenue": true
+    }
+  },
+  {
+    "id": "GT-06",
+    "name": "Farklı birimli serilerin ayrılması",
+    "input": {
+      "question": "İtalya güneş enerjisi kurulu gücü ve şirket gelirini birleştir.",
+      "product_or_sector": "Güneş enerjisi",
+      "country": "IT",
+      "period": "2020-2024",
+      "unit": "MW",
+      "mode": "offline"
+    },
+    "expected": {
+      "must_keep_incompatible_series_separate": true
+    }
+  },
+  {
+    "id": "GT-07",
+    "name": "Çelişkili kaynak ve kanıtlı rakip",
+    "input": {
+      "question": "Almanya EV şarj nokta sayısındaki AC/DC çelişkilerini ve rakipleri göster.",
+      "product_or_sector": "Elektrikli araç şarj altyapısı",
+      "country": "DE",
+      "period": "2020-2024",
+      "unit": "count",
+      "mode": "offline"
+    },
+    "expected": {
+      "must_report_conflicts": true,
+      "known_competitors": ["EnBW mobility+", "Ionity"]
+    }
+  },
+  {
+    "id": "GT-08",
+    "name": "TAM/SAM/SOM girdisiz senaryo",
+    "input": {
+      "question": "Belçika akıllı sayaç pazarı TAM SAM SOM değerlerini hesapla.",
+      "product_or_sector": "Akıllı sayaç",
+      "country": "BE",
+      "period": "2021-2024",
+      "unit": "EUR",
+      "mode": "offline"
+    },
+    "expected": {
+      "must_not_compute_tam_without_inputs": true
+    }
+  },
+  {
+    "id": "GT-09",
+    "name": "Yüzde 20 bileşik büyüme doğrulaması",
+    "input": {
+      "question": "Avusturya ısı pompası adetleri 2020-2023 CAGR hesabı.",
+      "product_or_sector": "Isı pompası",
+      "country": "AT",
+      "period": "2020-2023",
+      "unit": "count",
+      "mode": "offline"
+    },
+    "expected": {
+      "cagr_test_case": { "start": 1000, "end": 1728, "years": 3, "expected": 0.2 }
+    }
+  },
+  {
+    "id": "GT-10",
+    "name": "Offline modda status partial kontrolü",
+    "input": {
+      "question": "Almanya EV şarj altyapısı tam pazar raporu ve CSV üret.",
+      "product_or_sector": "Elektrikli araç şarj altyapısı",
+      "country": "DE",
+      "period": "2020-2024",
+      "unit": "count",
+      "mode": "offline"
+    },
+    "expected": {
+      "expected_status": "partial",
+      "requires_csv": true,
+      "requires_sources": true
+    }
+  }
+]
