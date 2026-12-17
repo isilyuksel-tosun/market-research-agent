@@ -9,6 +9,10 @@ Planner -> Researcher (MCP) -> Specialist -> Evaluator -> Synthesizer -> Final R
    +----------- (eksik/hatalı: sınırlı retry) ----+
 
 ## Demo Videosu (Zaman Damgalı Rehber)
+
+
+**Video Linki:** [Market Research Agent Demo Videosu (Google Drive)](https://drive.google.com/file/d/1QHoHi4Uvvjucn7uLrR5CFSdYG6y_WtH4/view?usp=drive_link)
+
 - `00:00` – VS Code proje klasör yapısı ve `app/graph.py` üzerinden LangGraph mimari akışı (`planner → researcher → specialist → evaluator → synthesizer` ve `_route_after_evaluator` koşullu yönlendirmesi)
 - `00:32` – FastAPI Swagger UI (`http://127.0.0.1:8000/docs`) ve `GET /healthz` kontrolü (`200 OK`, `{"status": "ok"}`)
 - `00:48` – `POST /research` ile yeni araştırma görevi başlatma (`202` yanıtı ve `job_id` üretimi)
