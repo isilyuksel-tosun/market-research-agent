@@ -1,0 +1,7 @@
+req_id,requirement,work_package,module,test_id,status,evidence
+MR-01,"Pazar kapsamını, coğrafyayı, tarih aralığını ve ölçü birimini tanımla.",WP1,agents/planner.py,T01,PASS,tests/test_acceptance.py::test_t01_ambiguous_scope_flagged
+MR-02,"Resmî istatistik ve bağımsız açık kaynakları topla.",WP2,agents/researcher.py;tools/mcp_client.py;tools/mcp_server.py,T02,PASS,tests/test_acceptance.py::test_t02_incompatible_units_not_merged
+MR-03,"Birimi/dönemi normalize et; pazar büyüklüğü ile vekil göstergeleri ayır.",WP3,tools/domain_tools.py;agents/specialist.py,T02;T05,PASS,tests/test_acceptance.py::test_t05_proxy_count_not_presented_as_revenue
+MR-04,"Büyüme ve uygun olduğunda CAGR hesapla; varsayımları göster.",WP4,tools/domain_tools.py;agents/specialist.py,T03,PASS,tests/test_acceptance.py::test_t03_cagr_calculation_and_zero_start
+MR-05,"Rakipleri kanıtla, çelişkili verileri ve veri boşluklarını yönet.",WP4,agents/specialist.py;agents/evaluator.py,T04,PASS,tests/test_acceptance.py::test_t04_conflicts_and_competitors_evidenced
+MR-06,"Kaynaklı rapor, karşılaştırma matrisi ve CSV üret.",WP5,agents/synthesizer.py;app/main.py,T06,PASS,tests/test_acceptance.py::test_t06_full_pipeline_produces_report_and_csv
