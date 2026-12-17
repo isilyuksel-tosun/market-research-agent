@@ -1,0 +1,78 @@
+
+{
+  "dataset_meta": {
+    "id": "FIX-DE-EV-001",
+    "title": "Almanya EV Şarj Altyapısı (Sentetik Offline Fixture)",
+    "url": "https://alternative-fuels-observatory.ec.europa.eu/",
+    "locator": "fixtures/ev_charging_de.json",
+    "is_synthetic": true
+  },
+  "observations": [
+    {
+      "indicator": "public_charging_points",
+      "dataset_id": "eafo_de_public_cp_fixture",
+      "geo": "DE",
+      "unit": "count",
+      "period": "2020",
+      "value": 40000,
+      "is_proxy": true
+    },
+    {
+      "indicator": "public_charging_points",
+      "dataset_id": "eafo_de_public_cp_fixture",
+      "geo": "DE",
+      "unit": "count",
+      "period": "2021",
+      "value": 52000,
+      "is_proxy": true
+    },
+    {
+      "indicator": "public_charging_points",
+      "dataset_id": "eafo_de_public_cp_fixture",
+      "geo": "DE",
+      "unit": "count",
+      "period": "2022",
+      "value": 76000,
+      "is_proxy": true
+    },
+    {
+      "indicator": "public_charging_points",
+      "dataset_id": "eafo_de_public_cp_fixture",
+      "geo": "DE",
+      "unit": "count",
+      "period": "2023",
+      "value": 105000,
+      "is_proxy": true
+    },
+    {
+      "indicator": "public_charging_points",
+      "dataset_id": "eafo_de_public_cp_fixture",
+      "geo": "DE",
+      "unit": "count",
+      "period": "2024",
+      "value": 145000,
+      "is_proxy": true
+    }
+  ],
+  "competitors": [
+    {
+      "name": "EnBW mobility+",
+      "market_evidence": "Sentetik fixture kaydı: Almanya genelinde halka açık hızlı şarj ağı işletmecisi (doğrulama için canlı kaynak gerekir).",
+      "geography": "DE",
+      "product_focus": "DC hızlı şarj ağı"
+    },
+    {
+      "name": "Ionity",
+      "market_evidence": "Sentetik fixture kaydı: Avrupa ve Almanya otoyol koridorlarında yüksek güçlü şarj istasyonu ağı.",
+      "geography": "DE",
+      "product_focus": "Yüksek güçlü şarj (HPC)"
+    }
+  ],
+  "conflicts": [
+    {
+      "indicator": "public_charging_points",
+      "description": "Örnek çelişki: AC+DC toplam nokta sayısı ile yalnızca halka açık DC nokta sayısı farklı kaynaklarda aynı başlıkla raporlanabilir.",
+      "resolution": "Birim ve tanım uyuşmadığı için seriler ayrı tutuldu."
+    }
+  ]
+}
