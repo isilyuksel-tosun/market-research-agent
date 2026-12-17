@@ -23,3 +23,6 @@ Planner -> Researcher (MCP) -> Specialist -> Evaluator -> Synthesizer -> Final R
 - `02:24` – `PLAN.md`: `MR-01–MR-06` iş paketleri, offline fallback ve `PARTIAL` kapsam notları
 - `02:36` – LangSmith (`smith.langchain.com`) üzerinde tam çalışma izi (`planner`, `researcher`, `specialist`, `evaluator`, `synthesizer` düğümleri ve Input/Output detayları)
 
+> Not: Docker imajı (`Dockerfile`) yerelde build edilip test edilmiştir; video kaydında süre nedeniyle doğrudan yerel FastAPI çalıştırması gösterilmiştir.
+
+
